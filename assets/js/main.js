@@ -29,7 +29,7 @@
 
   /* ---------- Layout ---------- */
   const on = (k) => (page === k ? "on" : "");
-  const mega = Object.values(CATEGORIES).map((c) => `<a href="products.html?cat=${c.key}"><div class="im"><img src="${c.tile.replace("w=1100", "w=600")}" alt=""></div><span>${c.short}</span></a>`).join("");
+  const mega = Object.values(CATEGORIES).map((c) => `<a href="/products?cat=${c.key}"><div class="im"><img src="${c.tile.replace("w=1100", "w=600")}" alt=""></div><span>${c.short}</span></a>`).join("");
   // Rotating placeholder words (search bar)
   const WORDS = ["basin mixers", "rain showers", "wall-hung vanities", "LED mirror cabinets", "matte black taps", "PVC vanities", "smart mirrors"];
   const rotHTML = `<span class="rot" aria-hidden="true">${WORDS.map((w, i) => `<span class="${i === 0 ? "on" : ""}">${w}</span>`).join("")}</span>`;
@@ -37,12 +37,12 @@
   const header = `
   <header class="hd px" id="hd">
     <nav>
-      <div class="dd"><a href="products.html" class="${on("products")}">Products</a><div class="mega">${mega}</div></div>
-      <a href="franchise.html" class="${on("franchise")}">Franchise</a>
-      <a href="about.html" class="${on("about")}">About</a>
-      <a href="contact.html" class="${on("contact")}">Contact</a>
+      <div class="dd"><a href="/products" class="${on("products")}">Products</a><div class="mega">${mega}</div></div>
+      <a href="/franchise" class="${on("franchise")}">Franchise</a>
+      <a href="/about" class="${on("about")}">About</a>
+      <a href="/contact" class="${on("contact")}">Contact</a>
     </nav>
-    <a href="index.html" class="logo" aria-label="Ariuss home">ARIUSS</a>
+    <a href="/" class="logo" aria-label="Ariuss home">ARIUSS</a>
     <div class="hd__r">
       <button class="sbar" id="sOpen" aria-label="Search products">${I.search}<span class="sbar__t">Search for ${rotHTML}</span></button>
       <a class="ib" href="${tel}" aria-label="Call">${I.phone}</a>
@@ -52,14 +52,14 @@
   <div class="mnav" id="mnav" data-lenis-prevent>
     <div class="mnav__top"><span class="logo">ARIUSS</span><button class="ib" id="mclose" aria-label="Close">${I.close}</button></div>
     <ul>
-      <li><a href="products.html?cat=cp">CP Fittings</a></li>
-      <li><a href="products.html?cat=vanity">Vanities</a></li>
-      <li><a href="products.html?cat=mirror">Mirror Cabinets</a></li>
-      <li><a href="franchise.html">Franchise</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="contact.html">Contact</a></li>
+      <li><a href="/products?cat=cp">CP Fittings</a></li>
+      <li><a href="/products?cat=vanity">Vanities</a></li>
+      <li><a href="/products?cat=mirror">Mirror Cabinets</a></li>
+      <li><a href="/franchise">Franchise</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
     </ul>
-    <div class="mnav__ft"><a class="btn btn--white" href="franchise.html#apply">Own an outlet ${I.arrow}</a><a class="round" href="${wa()}" aria-label="WhatsApp">${I.wa}</a></div>
+    <div class="mnav__ft"><a class="btn btn--white" href="/franchise#apply">Own an outlet ${I.arrow}</a><a class="round" href="${wa()}" aria-label="WhatsApp">${I.wa}</a></div>
   </div>`;
 
   const footer = `
@@ -67,8 +67,8 @@
     <div class="px">
       <div class="ft__top">
         <div class="ft__links">
-          <ul><li><a href="products.html?cat=cp">CP Fittings</a></li><li><a href="products.html?cat=vanity">Vanities</a></li><li><a href="products.html?cat=mirror">Mirror Cabinets</a></li></ul>
-          <ul><li><a href="franchise.html">Franchise</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul>
+          <ul><li><a href="/products?cat=cp">CP Fittings</a></li><li><a href="/products?cat=vanity">Vanities</a></li><li><a href="/products?cat=mirror">Mirror Cabinets</a></li></ul>
+          <ul><li><a href="/franchise">Franchise</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul>
           <ul><li><a href="${tel}">${CONFIG.phone}</a></li><li><a href="mailto:${CONFIG.email}">${CONFIG.email}</a></li><li>Bathinda, Punjab</li></ul>
         </div>
         <div class="ft__soc"><a href="${CONFIG.instagram}" aria-label="Instagram">${I.ig}</a><a href="${CONFIG.facebook}" aria-label="Facebook">${I.fb}</a><a href="${CONFIG.youtube}" aria-label="YouTube">${I.yt}</a></div>
@@ -368,7 +368,7 @@
   const POPULAR = ["Basin mixer", "Rain shower", "Wall-hung vanity", "LED mirror", "Matte black", "PVC", "HDHMR", "Smart"];
   const emptyView = () => `
     <div class="so__sec"><span class="tag">Popular</span><div class="so__chips">${POPULAR.map((w) => `<button data-sterm="${w}">${w}</button>`).join("")}</div></div>
-    <div class="so__cats">${Object.values(CATEGORIES).map((c) => `<a href="products.html?cat=${c.key}"><img src="${c.tile.replace("w=1100", "w=700")}" alt="" loading="lazy"><span>${c.short}</span></a>`).join("")}</div>`;
+    <div class="so__cats">${Object.values(CATEGORIES).map((c) => `<a href="/products?cat=${c.key}"><img src="${c.tile.replace("w=1100", "w=700")}" alt="" loading="lazy"><span>${c.short}</span></a>`).join("")}</div>`;
   const renderSearch = () => {
     const q = sq.value;
     sfield.classList.toggle("has", q.length > 0);
@@ -376,7 +376,7 @@
     const res = searchProducts(q), t = tokens(q);
     if (!res.length) { sres.innerHTML = `<p class="so__none">No products for “${esc(q)}”. Try:</p>` + emptyView().replace(/<div class="so__cats">[\s\S]*$/, ""); return; }
     sres.innerHTML = `
-      <div class="so__meta"><span class="tag">${res.length} result${res.length > 1 ? "s" : ""}</span><a class="so__all" href="products.html?q=${encodeURIComponent(q.trim())}">See all ${I.arrow}</a></div>
+      <div class="so__meta"><span class="tag">${res.length} result${res.length > 1 ? "s" : ""}</span><a class="so__all" href="/products?q=${encodeURIComponent(q.trim())}">See all ${I.arrow}</a></div>
       <div class="so__grid">${res.slice(0, 8).map((p, k) => `
         <button class="so__card" data-product="${p.id}" style="animation-delay:${k * 0.05}s">
           <div class="im"><img src="${p.img.replace("w=900", "w=400")}" alt="" loading="lazy"></div>
@@ -391,7 +391,7 @@
   const closeSearch = () => { if (!so.classList.contains("open")) return; so.classList.remove("open"); unlock(); };
   $("#sOpen").addEventListener("click", () => openSearch());
   let sTimer; sq.addEventListener("input", () => { clearTimeout(sTimer); sTimer = setTimeout(renderSearch, 120); });
-  sq.addEventListener("keydown", (e) => { if (e.key === "Enter" && sq.value.trim()) location.href = `products.html?q=${encodeURIComponent(sq.value.trim())}`; });
+  sq.addEventListener("keydown", (e) => { if (e.key === "Enter" && sq.value.trim()) location.href = `/products?q=${encodeURIComponent(sq.value.trim())}`; });
   so.addEventListener("click", (e) => {
     const chip = e.target.closest("[data-sterm]");
     if (chip) { sq.value = chip.dataset.sterm; renderSearch(); sq.focus(); return; }
