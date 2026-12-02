@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>try{if(!sessionStorage.getItem("ariuss-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("pre")}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Ariuss</title>
+  <meta name="description" content="Contact Ariuss.">
+  <meta name="theme-color" content="#0c0c0c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="contact">
+  <div id="header"></div>
+  <main>
+    <section class="ph ph--s">
+      <img data-par=".5" src="https://images.unsplash.com/photo-1629079447777-1e605162dc8d?auto=format&fit=crop&w=2200&q=72" alt="">
+      <div class="px"><h1 class="h1" data-split>Say hello.</h1></div>
+    </section>
+
+    <section class="sec--s px">
+      <div class="tiles">
+        <a class="tile fx" data-tel href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><div><small>Call</small><b data-cfg="phone"></b></div></a>
+        <a class="tile fx d1" data-wa="Hi Ariuss!" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 20l1.4-4.2A8 8 0 1112 20a8 8 0 01-3.8-1z"/></svg><div><small>WhatsApp</small><b>Chat now</b></div></a>
+        <a class="tile fx d2" data-mail href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg><div><small>Email</small><b data-cfg="email"></b></div></a>
+      </div>
+    </section>
+
+    <section class="sec--s px" style="padding-top:0">
+      <div class="apply">
+        <div class="map clip"><iframe title="Ariuss location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Bathinda,Punjab&z=12&output=embed"></iframe></div>
+        <div data-wrap>
+          <h2 class="h2" data-split>Write to us</h2>
+          <form class="form fx" data-name="contact" novalidate style="margin-top:34px">
+            <div class="f"><input name="name" placeholder="Name" required autocomplete="name"></div>
+            <div class="f"><input name="phone" type="tel" placeholder="Mobile" required pattern="[0-9 +\-]{10,15}" autocomplete="tel"></div>
+            <div class="f f--full"><select name="topic"><option>Product enquiry</option><option>Price / quote</option><option>Find a dealer</option><option>Service</option><option>Franchise</option></select></div>
+            <div class="f f--full"><textarea name="message" placeholder="Message"></textarea></div>
+            <div class="f--full" style="margin-top:18px"><button class="btn" type="submit">Send <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div>
+          </form>
+          <div class="ok"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor"><circle cx="32" cy="32" r="30"/><path d="M20 33l8 8 16-17"/></svg><p class="h3" style="margin-top:16px">Sent</p><p style="color:var(--grey)">We'll reply within a working day.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
