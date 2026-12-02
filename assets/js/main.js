@@ -209,9 +209,11 @@
       slides[i].classList.remove("on");
       i = (n + slides.length) % slides.length;
       slides[i].classList.add("on");
+      slides.forEach((sl, k) => { const v = $("video", sl); if (v) { if (k === i) { v.currentTime = 0; v.play().catch(() => {}); } else setTimeout(() => { if (k !== i) v.pause(); }, 1700); } });
       if (num) num.textContent = String(i + 1).padStart(2, "0");
       bar.classList.remove("run"); void bar.offsetWidth; bar.classList.add("run");
     };
+    $("video", slides[0])?.play().catch(() => {});
     bar.classList.add("run");
     bar.addEventListener("animationend", () => go(i + 1));
     $("[data-next]", hero)?.addEventListener("click", () => go(i + 1));
