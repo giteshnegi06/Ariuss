@@ -99,8 +99,8 @@ export default async function Home() {
       </section>}
 
       {/* Franchise */}
-      <section className="fr dark on-dark" style={{ marginTop: "clamp(56px,7vw,100px)" }}>
-        <div className="fr__im"><img data-par=".6" src="https://images.unsplash.com/photo-1622372738946-62e02505feb3?auto=format&fit=crop&w=1600&q=72" alt="" loading="lazy" style={{ height: "120%", top: "-10%" }} /></div>
+      <section className="fr fr--home dark on-dark">
+        <div className="fr__im"><img data-par=".6" src="https://images.unsplash.com/photo-1622372738946-62e02505feb3?auto=format&fit=crop&q=72&w=1600" srcSet="https://images.unsplash.com/photo-1622372738946-62e02505feb3?auto=format&fit=crop&q=72&w=800 800w, https://images.unsplash.com/photo-1622372738946-62e02505feb3?auto=format&fit=crop&q=72&w=1600 1600w" sizes="(max-width: 1000px) 100vw, 55vw" alt="" loading="lazy" style={{ height: "120%", top: "-10%" }} /></div>
         <div className="fr__tx">
           <div>
             <span className="tag fx">Franchise</span>
