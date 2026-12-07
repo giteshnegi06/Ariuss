@@ -5,7 +5,7 @@ import { pic } from "@/lib/catalog-core";
 export default function ProductCard({ p, className = "" }) {
   const label = `${p.series} ${p.name}`;
   return (
-    <button className={`card fx ${className}`.trim()} data-product={p.id} data-cursor="View" aria-label={label}>
+    <button className={`card fx ${className}`.trim()} data-product={p.id} aria-label={label}>
       <div className="card__im">
         <img src={pic(p.img, p.image, 900)} alt={label} loading="lazy" />
         {p.badge ? <span className="badge">{p.badge}</span> : null}
