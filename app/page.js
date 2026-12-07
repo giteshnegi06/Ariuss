@@ -50,7 +50,7 @@ export default async function Home() {
       {/* Categories: expanding panels */}
       <section className="panels" aria-label="Collections">
         {Object.values(CATEGORIES).map((c, k) => (
-          <a key={c.key} href={`/products?cat=${c.key}`} className={`panel clip${k % 3 ? ` d${k % 3}` : ""}`} data-cursor="Explore">
+          <a key={c.key} href={`/products?cat=${c.key}`} className={`panel clip${k % 3 ? ` d${k % 3}` : ""}`}>
             <img src={pic(c.tile, c.tileImage, 1400)} alt="" loading="lazy" />
             <div className="panel__l"><span className="h3">{c.short}</span><span className="round"><NE /></span></div>
           </a>
