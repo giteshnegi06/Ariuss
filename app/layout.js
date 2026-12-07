@@ -1,5 +1,8 @@
 import "./globals.css";
 
+// Every page shows the admin's latest catalogue, so pages are rendered per request instead of once at build time.
+export const dynamic = "force-dynamic";
+
 export const viewport = {
   width: "device-width",
   initialScale: 1,

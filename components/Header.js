@@ -1,4 +1,5 @@
 import { CATEGORIES } from "@/lib/data";
+import { pic } from "@/lib/catalog-core";
 import { tel, wa, WORDS } from "@/lib/site";
 import { Search, Phone, Menu, Close, Arrow, WA } from "./Icons";
 
@@ -21,7 +22,7 @@ export default function Header({ page }) {
             <div className="mega">
               {Object.values(CATEGORIES).map((c) => (
                 <a key={c.key} href={`/products?cat=${c.key}`}>
-                  <div className="im"><img src={c.tile.replace("w=1100", "w=600")} alt="" /></div>
+                  <div className="im"><img src={pic(c.tile, c.tileImage, 600)} alt="" /></div>
                   <span>{c.short}</span>
                 </a>
               ))}
@@ -35,16 +36,14 @@ export default function Header({ page }) {
         <a href="/" className="logo" aria-label="Ariuss home">ARIUSS</a>
         <div className="hd__r">
           <button className="sbar" id="sOpen" aria-label="Search products"><Search /><span className="sbar__t">Search for <Rot /></span></button>
-          <a className="ib" href={tel} aria-label="Call"><Phone /></a>
+          <a className="ib" href={tel()} aria-label="Call"><Phone /></a>
           <button className="ib burger" id="burger" aria-label="Menu"><Menu /></button>
         </div>
       </header>
       <div className="mnav" id="mnav" data-lenis-prevent="">
         <div className="mnav__top"><span className="logo">ARIUSS</span><button className="ib" id="mclose" aria-label="Close"><Close /></button></div>
         <ul>
-          <li><a href="/products?cat=cp">CP Fittings</a></li>
-          <li><a href="/products?cat=vanity">Vanities</a></li>
-          <li><a href="/products?cat=mirror">Mirror Cabinets</a></li>
+          {Object.values(CATEGORIES).map((c) => <li key={c.key}><a href={`/products?cat=${c.key}`}>{c.short}</a></li>)}
           <li><a href="/franchise">Franchise</a></li>
           <li data-dealers="" hidden={page !== "dealers"}><a href="/dealers">Our Dealers</a></li>
           <li><a href="/about">About</a></li>

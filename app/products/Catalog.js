@@ -3,6 +3,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import ProductCard from "@/components/ProductCard";
 import { CATEGORIES, PRODUCTS, IMG, U } from "@/lib/data";
 import { searchProducts } from "@/lib/runtime";
+import { pic } from "@/lib/catalog-core";
 
 const setParam = (key, val) => {
   const u = new URL(location.href);
@@ -10,7 +11,7 @@ const setParam = (key, val) => {
   history.replaceState(history.state, "", u);
 };
 
-export default function Catalog() {
+export default function Catalog({ version }) {
   const [ready, setReady] = useState(false);
   const [cat, setCat] = useState("all");
   const [sub, setSub] = useState("All");
@@ -26,6 +27,8 @@ export default function Catalog() {
     setReady(true);
   }, []);
 
+  // the open category was deleted in the admin: fall back to all products
+  useEffect(() => { if (ready && cat !== "all" && !CATEGORIES[cat]) { setCat("all"); setSub("All"); setParam("cat", ""); } }, [version, ready]);
   const C = CATEGORIES[cat];
   const title = q ? `“${q}”` : C ? C.short : "All products";
 
@@ -42,7 +45,7 @@ export default function Catalog() {
   if (cat !== "all") list = list.filter((p) => p.cat === cat);
   let opts = null;
   if (C && !q) {
-    opts = ["All", ...new Set(list.map((p) => p[C.filterKey]))];
+    opts = ["All", ...new Set(list.map((p) => p[C.filterKey]).filter(Boolean))];
     if (sub !== "All") list = list.filter((p) => p[C.filterKey] === sub);
   }
   const renderKey = `${cat}|${sub}|${q}`;
@@ -50,7 +53,7 @@ export default function Catalog() {
   // New cards reveal on scroll, like the rest of the site
   useEffect(() => {
     if (ready && gridRef.current) window.ARIUSS_RT?.watch(gridRef.current);
-  }, [renderKey, ready]);
+  }, [renderKey, ready, version]);
 
   const pickCat = (k) => { setCat(k); setSub("All"); setParam("cat", k === "all" ? "" : k); };
   const clearQ = () => { setQ(""); setParam("q", ""); };
@@ -60,7 +63,7 @@ export default function Catalog() {
       {/* Tab title follows the active category / search, like the static site */}
       <title>{ready ? `${title} — Ariuss` : "Products — Ariuss"}</title>
       <section className="ph ph--s">
-        <img id="pbg" data-par=".5" src={ready ? (C ? C.hero : U(IMG.heroDark, 2000)) : undefined} alt="" />
+        <img id="pbg" data-par=".5" src={ready ? (C ? pic(C.hero, C.heroImage, 2000) : U(IMG.heroDark, 2000)) : undefined} alt="" />
         <div className="px">
           <h1 className={`h1${ready ? " split" : ""}${titleIn ? " in" : ""}`} id="ptitle" data-split="" key={title}>
             {ready && title.split(" ").map((w, k) => (

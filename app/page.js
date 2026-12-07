@@ -2,7 +2,9 @@ import Site from "@/components/Site";
 import Split from "@/components/Split";
 import ProductCard from "@/components/ProductCard";
 import { Arrow, NE } from "@/components/Icons";
-import { PRODUCTS } from "@/lib/data";
+import { PRODUCTS, CATEGORIES } from "@/lib/data";
+import { getCatalog } from "@/lib/catalog";
+import { LIVE, pic } from "@/lib/catalog-core";
 
 export const metadata = {
   title: "Ariuss — Vanities, Mirror Cabinets & CP Fittings",
@@ -11,24 +13,33 @@ export const metadata = {
 
 const RAIL = ["arc-101", "avn-124", "amh-2430", "arc-205", "avl-348", "aml-24r", "arc-320", "avt-236", "amh-s30", "arc-140"];
 
-const PANELS = [
-  { href: "/products?cat=cp", cls: "", img: "https://images.unsplash.com/photo-1603825491103-bd638b1873b0?auto=format&fit=crop&w=1400&q=72", label: "CP Fittings" },
-  { href: "/products?cat=vanity", cls: "d1", img: "https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?auto=format&fit=crop&w=1400&q=72", label: "Vanities" },
-  { href: "/products?cat=mirror", cls: "d2", img: "https://images.unsplash.com/photo-1631889993959-41b4e9c6e3c5?auto=format&fit=crop&w=1400&q=72", label: "Mirror Cabinets" },
-];
+/* Bestsellers: these picks first, topped up with other products so the rail never breaks
+   when one is deleted in the admin. */
+function railProducts() {
+  const pick = RAIL.map((id) => PRODUCTS.find((p) => p.id === id)).filter(Boolean);
+  for (const p of PRODUCTS) { if (pick.length >= 10) break; if (!pick.includes(p)) pick.push(p); }
+  return pick;
+}
 
-export default function Home() {
+export default async function Home() {
+  await getCatalog(); // the admin's latest hero, categories and products
+  const slides = LIVE.HERO;
+  const [first, ...rest] = String(LIVE.heroTitle || "").trim().split(/\s+/);
   return (
     <Site page="home">
       {/* Hero: video slider */}
       <section className="hero">
-        <div className="hero__s on"><video src="https://assets.mixkit.co/videos/22091/22091-720.mp4" poster="https://images.unsplash.com/photo-1595514535415-dae8580c416c?auto=format&fit=crop&w=2200&q=75" muted loop playsInline preload="auto" aria-label="Modern white basin with waterfall tap on a wooden vanity top"></video></div>
-        <div className="hero__s"><video src="https://assets.mixkit.co/videos/15735/15735-720.mp4" poster="https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=2200&q=75" muted loop playsInline preload="none" aria-label="Washing hands at a clean white wall-mounted basin"></video></div>
-        <div className="hero__s"><video src="https://assets.mixkit.co/videos/51178/51178-720.mp4" poster="https://images.unsplash.com/photo-1564540583246-934409427776?auto=format&fit=crop&w=2200&q=75" muted loop playsInline preload="none" aria-label="Bathroom mirror with tiled wall"></video></div>
+        {slides.map((s, k) => (
+          <div key={s.video || s.poster} className={`hero__s${k === 0 ? " on" : ""}`}>
+            {s.video
+              ? <video src={s.video} poster={s.poster || undefined} muted loop playsInline preload={k === 0 ? "auto" : "none"} aria-label={s.alt || ""}></video>
+              : <img src={s.poster} alt={s.alt || ""} />}
+          </div>
+        ))}
         <div className="hero__c px">
-          <Split as="h1" className="h1" lines={["Crafted", "to last."]} />
+          <Split as="h1" className="h1" lines={rest.length ? [first, rest.join(" ")] : [first]} />
           <div className="hero__nav">
-            <span className="hero__num">01</span><span className="hero__bar"><i></i></span><span>03</span>
+            <span className="hero__num">01</span><span className="hero__bar"><i></i></span><span>{String(slides.length).padStart(2, "0")}</span>
             <button className="round" data-next="" aria-label="Next image" style={{ marginLeft: 8 }}><Arrow /></button>
           </div>
         </div>
@@ -37,10 +48,10 @@ export default function Home() {
 
       {/* Categories: expanding panels */}
       <section className="panels" aria-label="Collections">
-        {PANELS.map((p) => (
-          <a key={p.href} href={p.href} className={`panel clip ${p.cls}`.trim()} data-cursor="Explore">
-            <img src={p.img} alt="" loading="lazy" />
-            <div className="panel__l"><span className="h3">{p.label}</span><span className="round"><NE /></span></div>
+        {Object.values(CATEGORIES).map((c, k) => (
+          <a key={c.key} href={`/products?cat=${c.key}`} className={`panel clip${k % 3 ? ` d${k % 3}` : ""}`} data-cursor="Explore">
+            <img src={pic(c.tile, c.tileImage, 1400)} alt="" loading="lazy" />
+            <div className="panel__l"><span className="h3">{c.short}</span><span className="round"><NE /></span></div>
           </a>
         ))}
       </section>
@@ -53,7 +64,7 @@ export default function Home() {
             <a href="/products" className="btn btn--line">All products <Arrow /></a>
           </div>
           <div className="hs__track" id="rail">
-            {RAIL.map((id) => <ProductCard key={id} p={PRODUCTS.find((p) => p.id === id)} />)}
+            {railProducts().map((p) => <ProductCard key={p.id} p={p} />)}
           </div>
           <div className="hs__prog" style={{ marginLeft: "var(--pad)", marginRight: "var(--pad)" }}><i></i></div>
         </div>

@@ -1,4 +1,4 @@
-import { CONFIG, IMG, U } from "@/lib/data";
+import { CONFIG, CATEGORIES, IMG, U } from "@/lib/data";
 import { tel, wa } from "@/lib/site";
 import Select from "./Select";
 import { IG, FB, YT, ChatFill, WA, Up, Close, Arrow, Check } from "./Icons";
@@ -10,14 +10,14 @@ export default function Footer() {
         <div className="px">
           <div className="ft__top">
             <div className="ft__links">
-              <ul><li><a href="/products?cat=cp">CP Fittings</a></li><li><a href="/products?cat=vanity">Vanities</a></li><li><a href="/products?cat=mirror">Mirror Cabinets</a></li></ul>
+              <ul>{Object.values(CATEGORIES).map((c) => <li key={c.key}><a href={`/products?cat=${c.key}`}>{c.short}</a></li>)}</ul>
               <ul><li><a href="/franchise">Franchise</a></li><li data-dealers="" hidden><a href="/dealers">Our Dealers</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul>
-              <ul><li><a href={tel}>{CONFIG.phone}</a></li><li><a href={`mailto:${CONFIG.email}`}>{CONFIG.email}</a></li><li>Bathinda, Punjab</li></ul>
+              <ul><li><a href={tel()}>{CONFIG.phone}</a></li><li><a href={`mailto:${CONFIG.email}`}>{CONFIG.email}</a></li><li>Bathinda, Punjab</li></ul>
             </div>
             <div className="ft__soc">
-              <a href={CONFIG.instagram} aria-label="Instagram"><IG /></a>
-              <a href={CONFIG.facebook} aria-label="Facebook"><FB /></a>
-              <a href={CONFIG.youtube} aria-label="YouTube"><YT /></a>
+              <a href={CONFIG.instagram || "#"} hidden={!CONFIG.instagram || CONFIG.instagram === "#"} target="_blank" rel="noopener" aria-label="Instagram"><IG /></a>
+              <a href={CONFIG.facebook || "#"} hidden={!CONFIG.facebook || CONFIG.facebook === "#"} target="_blank" rel="noopener" aria-label="Facebook"><FB /></a>
+              <a href={CONFIG.youtube || "#"} hidden={!CONFIG.youtube || CONFIG.youtube === "#"} target="_blank" rel="noopener" aria-label="YouTube"><YT /></a>
             </div>
           </div>
           <div className="ft__big" data-in="">
