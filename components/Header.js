@@ -44,7 +44,21 @@ export default function Header({ page }) {
       <div className="mnav" id="mnav" data-lenis-prevent="">
         <div className="mnav__top"><span className="logo">ARIUSS</span><button className="ib" id="mclose" aria-label="Close"><Close /></button></div>
         <ul>
-          {Object.values(CATEGORIES).map((c) => <li key={c.key}><a href={`/products?cat=${c.key}`}>{c.short}</a></li>)}
+          <li>
+            {/* Products opens in place to show every collection, three per row */}
+            <details className="mnav__dd">
+              <summary>Products<i aria-hidden="true"></i></summary>
+              <div className="mnav__grid">
+                {Object.values(CATEGORIES).map((c) => (
+                  <a key={c.key} href={`/products?cat=${c.key}`}>
+                    <span className="im"><img src={pic(c.tile, c.tileImage, 400)} alt="" loading="lazy" /></span>
+                    <span>{c.short}</span>
+                  </a>
+                ))}
+              </div>
+              <a className="mnav__all" href="/products">All products <Arrow /></a>
+            </details>
+          </li>
           <li><a href="/franchise">Franchise</a></li>
           <li data-dealers="" hidden={page !== "dealers"}><a href="/dealers">Our Dealers</a></li>
           <li><a href="/about">About</a></li>
