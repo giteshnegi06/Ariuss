@@ -410,10 +410,9 @@ html.is-loading { overflow: hidden; }
 }
 @media (max-width: 700px) {
   body { font-size: 14.5px; }
-  /* stacked, compact: the first collection leads, the rest are short strips */
-  .panels { flex-direction: column; height: 76svh; min-height: 480px; max-height: 720px; }
-  .panel { flex: 1; min-height: 0; }
-  .panel:first-child { flex: 2.6; }
+  /* stacked, compact: every collection is the same short strip */
+  .panels { flex-direction: column; height: auto; min-height: 0; }
+  .panels .panel, .panels:hover .panel, .panels .panel:hover { flex: none; aspect-ratio: 2.6 / 1; height: auto; }
   .panel img { width: 100%; }
   .panel .round { opacity: 1; transform: none; }
   .hs { height: auto !important; }
