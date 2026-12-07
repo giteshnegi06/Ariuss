@@ -1,6 +1,7 @@
 import Site from "@/components/Site";
 import Split from "@/components/Split";
 import ProductCard from "@/components/ProductCard";
+import Features from "@/components/Features";
 import { Arrow, NE } from "@/components/Icons";
 import { PRODUCTS, CATEGORIES } from "@/lib/data";
 import { getCatalog } from "@/lib/catalog";
@@ -76,27 +77,26 @@ export default async function Home() {
         <div className="px"><Split className="h1" lines="Made for water." /></div>
       </section>
 
-      {/* Visual facts */}
-      <section className="sec--s px">
-        <div className="icons">
-          <div className="icon fx"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor"><path d="M24 6s12 13 12 22a12 12 0 01-24 0c0-9 12-22 12-22z" /><path d="M18 29a6 6 0 006 6" /></svg><b>100% waterproof</b></div>
-          <div className="icon fx d1"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor"><rect x="8" y="10" width="32" height="28" rx="1" /><path d="M8 24h32M22 17h4M22 31h4" /></svg><b>Soft-close</b></div>
-          <div className="icon fx d2"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor"><path d="M14 40V20a10 10 0 0120 0" /><path d="M34 20v4h6" /><circle cx="14" cy="40" r="2" /></svg><b>Solid brass</b></div>
-          <div className="icon fx d3"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor"><rect x="12" y="6" width="24" height="36" rx="12" /><path d="M24 2v2M24 44v2M6 24h2M40 24h2M10 10l2 2M36 36l2 2M38 10l-2 2M12 36l-2 2" /></svg><b>Anti-fog LED</b></div>
-        </div>
-      </section>
+      {/* Why Ariuss */}
+      <Features />
 
       {/* Lookbook */}
-      <section className="sec--s px" style={{ paddingTop: 0 }}>
+      {LIVE.INSPIRATION.length > 0 && <section className="sec--s px">
         <div className="head"><Split className="h2" lines="Inspiration" /></div>
         <div className="look">
-          <figure className="a clip"><img data-par=".25" src="https://images.unsplash.com/photo-1564540583246-934409427776?auto=format&fit=crop&w=1400&q=72" alt="" loading="lazy" style={{ height: "115%" }} /></figure>
-          <figure className="b clip d1"><img src="https://images.unsplash.com/photo-1600488999585-e4364713b90a?auto=format&fit=crop&w=900&q=72" alt="" loading="lazy" /></figure>
-          <figure className="c clip"><img src="https://images.unsplash.com/photo-1576698483491-8c43f0862543?auto=format&fit=crop&w=900&q=72" alt="" loading="lazy" /></figure>
-          <figure className="d clip d1"><img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=900&q=72" alt="" loading="lazy" /></figure>
-          <figure className="e clip d2"><img src="https://images.unsplash.com/photo-1625578324458-a106197ff141?auto=format&fit=crop&w=900&q=72" alt="" loading="lazy" /></figure>
+          {LIVE.INSPIRATION.map((im, k) => {
+            // repeating 5-photo pattern: one wide + one square, then three tall
+            const slot = "abcde"[k % 5];
+            return (
+              <figure key={im.id ?? im.img} className={`${slot} clip${k % 5 === 1 || k % 5 === 3 ? " d1" : k % 5 === 4 ? " d2" : ""}`}>
+                {k === 0
+                  ? <img data-par=".25" src={pic(im.img, im.image, 1400)} alt={im.alt || ""} loading="lazy" style={{ height: "115%" }} />
+                  : <img src={pic(im.img, im.image, slot === "a" ? 1400 : 900)} alt={im.alt || ""} loading="lazy" />}
+              </figure>
+            );
+          })}
         </div>
-      </section>
+      </section>}
 
       {/* Franchise */}
       <section className="fr dark on-dark" style={{ marginTop: "clamp(56px,7vw,100px)" }}>
