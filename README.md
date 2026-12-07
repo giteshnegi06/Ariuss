@@ -24,7 +24,7 @@ npm run build && npm start   # production
 
 Links between pages are plain `<a>` tags (full page loads), so the first-visit loader and enquiry popup behave exactly like the static site.
 
-Forms post to the Ariuss API when `apiBase` is set in `lib/data.js` (see `../ariuss-backend`). Without it, they only log to the console.
+Forms post to the Ariuss API (see `ariuss-backend`). Set its address in `NEXT_PUBLIC_API_URL` (copy `.env.example` to `.env.local`, and add the same variable in Vercel → Settings → Environment Variables, then redeploy). Not set: on your computer the local API at `http://localhost:4000` is used; on any other host the forms are switched off and show an error instead of a false "Thank you".
 
 ## Deploy on Vercel
 

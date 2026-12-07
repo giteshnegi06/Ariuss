@@ -28,6 +28,7 @@ export default function Header({ page }) {
             </div>
           </div>
           <a href="/franchise" className={on("franchise")}>Franchise</a>
+          <a href="/dealers" className={on("dealers")} data-dealers="" hidden={page !== "dealers"}>Dealers</a>
           <a href="/about" className={on("about")}>About</a>
           <a href="/contact" className={on("contact")}>Contact</a>
         </nav>
@@ -45,6 +46,7 @@ export default function Header({ page }) {
           <li><a href="/products?cat=vanity">Vanities</a></li>
           <li><a href="/products?cat=mirror">Mirror Cabinets</a></li>
           <li><a href="/franchise">Franchise</a></li>
+          <li data-dealers="" hidden={page !== "dealers"}><a href="/dealers">Our Dealers</a></li>
           <li><a href="/about">About</a></li>
           <li><a href="/contact">Contact</a></li>
         </ul>

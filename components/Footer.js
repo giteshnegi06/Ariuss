@@ -11,7 +11,7 @@ export default function Footer() {
           <div className="ft__top">
             <div className="ft__links">
               <ul><li><a href="/products?cat=cp">CP Fittings</a></li><li><a href="/products?cat=vanity">Vanities</a></li><li><a href="/products?cat=mirror">Mirror Cabinets</a></li></ul>
-              <ul><li><a href="/franchise">Franchise</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul>
+              <ul><li><a href="/franchise">Franchise</a></li><li data-dealers="" hidden><a href="/dealers">Our Dealers</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul>
               <ul><li><a href={tel}>{CONFIG.phone}</a></li><li><a href={`mailto:${CONFIG.email}`}>{CONFIG.email}</a></li><li>Bathinda, Punjab</li></ul>
             </div>
             <div className="ft__soc">
