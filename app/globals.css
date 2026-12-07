@@ -410,8 +410,10 @@ html.is-loading { overflow: hidden; }
 }
 @media (max-width: 700px) {
   body { font-size: 14.5px; }
-  .panels { flex-direction: column; height: auto; }
-  .panel { flex: none; height: 62svh; }
+  /* stacked, compact: the first collection leads, the rest are short strips */
+  .panels { flex-direction: column; height: 76svh; min-height: 480px; max-height: 720px; }
+  .panel { flex: 1; min-height: 0; }
+  .panel:first-child { flex: 2.6; }
   .panel img { width: 100%; }
   .panel .round { opacity: 1; transform: none; }
   .hs { height: auto !important; }
@@ -666,4 +668,5 @@ html.lenis, html.lenis body { height: auto; }
   .fr__im { min-height: 56svh; }
   .hero__nav { margin-left: auto; margin-right: 58px; } /* clear of the floating chat buttons */
   .hero__nav .round { display: none; }
+  .band { height: 60svh; min-height: 380px; } /* "Made for water." band */
 }

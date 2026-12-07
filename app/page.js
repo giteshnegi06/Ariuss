@@ -73,7 +73,7 @@ export default async function Home() {
 
       {/* Parallax band */}
       <section className="band">
-        <img data-par="1.2" src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=2200&q=72" alt="" loading="lazy" />
+        <img data-par="1.2" src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&q=72&w=2200" srcSet="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&q=72&w=900 900w, https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&q=72&w=2200 2200w" sizes="100vw" alt="" loading="lazy" />
         <div className="px"><Split className="h1" lines="Made for water." /></div>
       </section>
 
