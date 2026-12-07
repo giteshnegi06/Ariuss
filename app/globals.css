@@ -401,7 +401,7 @@ html.is-loading { overflow: hidden; }
   .fr__im { min-height: 70svh; }
   .grid { grid-template-columns: repeat(2, 1fr); }
   .grid .card.big .card__im { aspect-ratio: 16/10; flex: none; }
-  .drawer { grid-template-columns: 1fr; }
+  .drawer { display: block; } /* photo on top, details below (a grid squeezed the photo row and it covered the text) */
   .drawer__im { min-height: 0; aspect-ratio: 4/3.6; }
   .modal__box { grid-template-columns: 1fr; }
   .modal__im { min-height: 160px; }
@@ -665,7 +665,8 @@ html.lenis, html.lenis body { height: auto; }
 @media (max-width: 700px) {
   .fr--home { margin-top: 0; }
   .fr__im { min-height: 56svh; }
-  .hero__nav { margin-left: auto; margin-right: 58px; } /* clear of the floating chat buttons */
+  .hero__nav { margin-left: auto; } /* flush right */
+  .hero__c { bottom: 128px; } /* sits above the floating chat buttons */
   .hero__nav .round { display: none; }
   .band { height: 60svh; min-height: 380px; } /* "Made for water." band */
   .hs__head { align-items: center; }
