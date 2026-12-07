@@ -1,12 +1,13 @@
 import { CATEGORIES } from "@/lib/data";
 import { pic } from "@/lib/catalog-core";
-import { tel, wa, WORDS } from "@/lib/site";
+import { tel, wa } from "@/lib/site";
+import { LIVE } from "@/lib/catalog-core";
 import { Search, Phone, Menu, Close, Arrow, WA } from "./Icons";
 
 export function Rot() {
   return (
     <span className="rot" aria-hidden="true">
-      {WORDS.map((w, i) => <span key={w} className={i === 0 ? "on" : ""}>{w}</span>)}
+      {LIVE.words.map((w, i) => <span key={w} className={i === 0 ? "on" : ""}>{w}</span>)}
     </span>
   );
 }
